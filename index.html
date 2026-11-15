@@ -1401,10 +1401,8 @@ footer em { color: var(--blue-mid); font-style: italic; }
 </div>
 
 <footer>
-  <strong>LAYHER</strong> Andina Colombia &nbsp;·&nbsp;
   Sistema de Consulta de Inventario &nbsp;·&nbsp;
-  <span id="dbFooter2"></span> referencias &nbsp;·&nbsp;
-  <em>Siempre más. El sistema de andamios.</em>
+  <span id="dbFooter2"></span> referencias
 </footer>
 
 <script>
@@ -1947,7 +1945,7 @@ function buildXlsx(rows, colWidths) {
   });
   sd += '</sheetData>';
 
-  const wsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet ${WS_NS}><sheetFormatPr defaultRowHeight="16"/>${colXml}${sd}<pageMargins left="0.7" right="0.7" top="0.75" bottom="0.75" header="0.3" footer="0.3"/></worksheet>`;
+  const wsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet ${WS_NS}><sheetFormatPr defaultRowHeight="16"/>${colXml}${sd}<mergeCells count="1"><mergeCell ref="A1:${cn(colWidths.length-1)}1"/></mergeCells><pageMargins left="0.7" right="0.7" top="0.75" bottom="0.75" header="0.3" footer="0.3"/></worksheet>`;
 
   const wbXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><workbookPr/><bookViews><workbookView/></bookViews><sheets><sheet xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" name="Acta de Conteo" sheetId="1" state="visible" r:id="rId1"/></sheets><definedNames/><calcPr calcId="124519"/></workbook>`;
 
@@ -2008,8 +2006,8 @@ document.getElementById('btnCSV').addEventListener('click', () => {
   const rows=[];
 
   // Title
-  const r0=[]; r0[0]=Y('★  L A Y H E R  ★'); r0._ht=30; rows.push(r0);
-  const r0b=[]; r0b[0]=({v:'ACTA DE CONTEO  |  Siempre más. El sistema de andamios.',t:'s',s:9}); r0b._ht=18; rows.push(r0b);
+  const r0=[]; r0[0]=Y('Carnaval de Barranquilla'); r0._ht=30; rows.push(r0);
+  const r0b=[]; r0b[0]=({v:'ACTA DE CONTEO  |  Carnaval de Barranquilla',t:'s',s:9}); r0b._ht=18; rows.push(r0b);
   rows.push([]);
 
   // Info block
@@ -2572,7 +2570,7 @@ document.getElementById('btnPDF').addEventListener('click', () => {
     </table>
     <div class="footer" style="margin-top:16px">
       <span></span>
-      <span class="slogan">Siempre más. El sistema de andamios.</span>
+      <span class="slogan">Carnaval de Barranquilla</span>
       <span></span>
     </div>
   </div>
@@ -3367,10 +3365,9 @@ function pintarBadgeUsuario() {
     if (hdrRight) hdrRight.appendChild(badge);
   }
   badge.innerHTML =
-    '<span>👤 ' + usuarioActual.nombre + '</span>' +
     (usuarioActual.rol === 'admin'
-      ? '<button id="btnAbrirAdmin" class="rolebadge" style="border:none;cursor:pointer;font-family:inherit">' + usuarioActual.rol + '</button>'
-      : '<span class="rolebadge">' + usuarioActual.rol + '</span>') +
+      ? '<button id="btnAbrirAdmin" class="rolebadge" style="border:none;cursor:pointer;font-family:inherit">' + usuarioActual.rol.toUpperCase() + '</button>'
+      : '<span class="rolebadge">' + usuarioActual.rol.toUpperCase() + '</span>') +
     (esDuenoRefs() ? '<button id="btnGestionRefs" title="Agregar / editar referencias">➕ Refs</button>' : '') +
     (usuarioActual.rol !== 'invitado' ? '<button id="btnCambiarPass" title="Cambiar contraseña">🔑</button>' : '') +
     '<button id="btnLogout">Salir</button>';
@@ -3525,9 +3522,11 @@ async function abrirPanelAdmin() {
     modal.className = 'modal-bg hidden';
     modal.innerHTML =
       '<div class="modal" style="max-width:900px;max-height:85vh;overflow:auto;">' +
-        '<h3>📊 Panel Admin — Actas de todos los usuarios</h3>' +
+        '<div class="modal-btns" style="align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 1.25rem;gap:.75rem">' +
+          '<h3 style="margin:0;flex:1;min-width:180px">📊 Panel Admin — Actas de todos los usuarios</h3>' +
+          '<button class="btn-cancel" style="flex-shrink:0" onclick="closeModal(\'modalAdmin\')">Cerrar</button>' +
+        '</div>' +
         '<div id="adminTableWrap">Cargando...</div>' +
-        '<div class="modal-btns" style="margin-top:1.25rem"><button class="modal-btns btn-cancel" onclick="closeModal(\'modalAdmin\')">Cerrar</button></div>' +
       '</div>';
     document.body.appendChild(modal);
   }
@@ -3620,7 +3619,10 @@ function abrirGestionRefs() {
     modal.className = 'modal-bg hidden';
     modal.innerHTML =
       '<div class="modal" style="max-width:760px;max-height:88vh;overflow:auto;">' +
-        '<h3>➕ Referencias agregadas por mí</h3>' +
+        '<div class="modal-btns" style="align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 1.25rem;gap:.75rem">' +
+          '<h3 style="margin:0;flex:1;min-width:180px">➕ Referencias agregadas por mí</h3>' +
+          '<button class="btn-cancel" style="flex-shrink:0" onclick="closeModal(\'modalRefs\')">Cerrar</button>' +
+        '</div>' +
         '<label>Código</label><input id="rfCodigo" inputmode="numeric" placeholder="Ej: 2616000" />' +
         '<label>Descripción</label><input id="rfDesc" style="text-transform:uppercase" placeholder="Ej: EMPALME GIRATORIO" />' +
         '<label>Peso (kg)</label><input id="rfPeso" inputmode="decimal" placeholder="Ej: 1,0" />' +
@@ -3631,7 +3633,6 @@ function abrirGestionRefs() {
         '</div>' +
         '<div style="margin-top:1rem;font-weight:var(--fw-bold);font-size:.736rem">Mis referencias (<span id="rfCount">0</span>)</div>' +
         '<div id="rfLista" style="margin-top:.4rem"></div>' +
-        '<div class="modal-btns" style="margin-top:1rem"><button class="btn-cancel" onclick="closeModal(\'modalRefs\')">Cerrar</button></div>' +
       '</div>';
     document.body.appendChild(modal);
     document.getElementById('rfGuardar').addEventListener('click', guardarRefExtra);
