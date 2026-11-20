@@ -1291,7 +1291,7 @@ footer em { color: var(--blue-mid); font-style: italic; }
       <div id="fotosGrid" class="fotos-view-grid"></div>
       <div id="fotosEmpty" class="nolayher-empty hidden">Sin fotos en esta categoría</div>
       <div class="modal-btns" style="margin-top:1.25rem">
-        <button class="modal-btns btn-cancel btn-close-green btn-cerrar-ref" onclick="closeModal('modalFotos')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M18 6 6 18M6 6l12 12"/></svg>Cerrar</button>
+        <button class="modal-btns btn-cancel btn-close-green btn-cerrar-ref" title="Cerrar (tecla Escape)" onclick="closeModal('modalFotos')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M18 6 6 18M6 6l12 12"/></svg>Cerrar</button>
       </div>
     </div>
   </div>
@@ -1300,7 +1300,7 @@ footer em { color: var(--blue-mid); font-style: italic; }
   <div class="modal-bg hidden" id="modalFotoView" onclick="if(event.target===this) closeModal('modalFotoView')">
     <div style="max-width:92vw;max-height:92vh;display:flex;flex-direction:column;align-items:center;gap:.75rem;">
       <img id="fotoViewImg" src="" style="max-width:92vw;max-height:82vh;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.4);" />
-      <button class="modal-btns btn-cancel btn-close-green btn-cerrar-ref" onclick="closeModal('modalFotoView')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M18 6 6 18M6 6l12 12"/></svg>Cerrar</button>
+      <button class="modal-btns btn-cancel btn-close-green btn-cerrar-ref" title="Cerrar (tecla Escape)" onclick="closeModal('modalFotoView')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M18 6 6 18M6 6l12 12"/></svg>Cerrar</button>
     </div>
   </div>
 
@@ -1356,7 +1356,7 @@ footer em { color: var(--blue-mid); font-style: italic; }
     <h3 id="modalViewTitle">Listado</h3>
     <div id="modalViewContent" style="max-height:340px;overflow-y:auto;font-size:.764rem;margin-bottom:1rem"></div>
     <div class="modal-btns">
-      <button class="modal-btns btn-cancel btn-close-green btn-cerrar-ref" onclick="closeModal('modalView')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M18 6 6 18M6 6l12 12"/></svg>Cerrar</button>
+      <button class="modal-btns btn-cancel btn-close-green btn-cerrar-ref" title="Cerrar (tecla Escape)" onclick="closeModal('modalView')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M18 6 6 18M6 6l12 12"/></svg>Cerrar</button>
       <button class="btn-confirm" id="btnCargarHist">Cargar este listado</button>
     </div>
   </div>
@@ -2249,6 +2249,19 @@ function renderHist() {
 
 function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
 function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+// ── Cerrar visores y paneles con la tecla Escape ──
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape' && e.key !== 'Esc') return;
+  var abiertos = Array.prototype.filter.call(
+    document.querySelectorAll('.modal-bg'),
+    function (m) { return !m.classList.contains('hidden'); }
+  );
+  if (!abiertos.length) return;              // no hay nada abierto: no interfieres con la búsqueda
+  e.preventDefault();
+  e.stopPropagation();
+  closeModal(abiertos[abiertos.length - 1].id);   // el que está encima de los demás
+}, true);
 
 document.getElementById('btnSave').addEventListener('click', () => {
   if (!validarCamposObligatorios()) return;
@@ -3548,7 +3561,7 @@ async function abrirPanelAdmin() {
       '<div class="modal modal-fixed" style="max-width:900px;max-height:85vh;">' +
         '<div class="modal-head">' +
           '<h3>📊 Panel Admin — Actas de todos los usuarios</h3>' +
-          '<button class="btn-close-green btn-cerrar-ref" onclick="closeModal(\'modalAdmin\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M18 6 6 18M6 6l12 12"/></svg>Cerrar</button>' +
+          '<button class="btn-close-green btn-cerrar-ref" title="Cerrar (tecla Escape)" onclick="closeModal(\'modalAdmin\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M18 6 6 18M6 6l12 12"/></svg>Cerrar</button>' +
         '</div>' +
         '<div class="modal-body"><div id="adminTableWrap">Cargando...</div></div>' +
       '</div>';
@@ -3645,7 +3658,7 @@ function abrirGestionRefs() {
       '<div class="modal modal-fixed" style="max-width:760px;max-height:88vh;">' +
         '<div class="modal-head">' +
           '<h3>➕ Referencias agregadas por mí</h3>' +
-          '<button class="btn-close-green btn-cerrar-ref" onclick="closeModal(\'modalRefs\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M18 6 6 18M6 6l12 12"/></svg>Cerrar</button>' +
+          '<button class="btn-close-green btn-cerrar-ref" title="Cerrar (tecla Escape)" onclick="closeModal(\'modalRefs\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M18 6 6 18M6 6l12 12"/></svg>Cerrar</button>' +
         '</div>' +
         '<div class="modal-body">' +
         '<label>Código</label><input id="rfCodigo" inputmode="numeric" placeholder="Ej: 2616000" />' +
