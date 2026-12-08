@@ -376,6 +376,9 @@ header {
   box-shadow: 0 0 0 3px rgba(36,73,15,.08);
 }
 .acta-field input::placeholder { color: var(--steel-lt); }
+.acta-field { min-width:0; }
+.acta-field input[type="date"] { -webkit-appearance:none; appearance:none; display:block; width:100%; min-width:0; max-width:100%; box-sizing:border-box; text-align:left; }
+.acta-field input[type="date"]::-webkit-date-and-time-value { text-align:left; min-height:1.2em; }
 .acta-field.full { grid-column: 1 / -1; }
 
 /* ── TABS ── */
@@ -1391,7 +1394,6 @@ html, body, body * { font-family: 'LayherTextWeb', Arial, sans-serif !important;
             <th style="width:105px;text-align:right">Peso/Ud (kg)</th>
             <th style="width:140px;text-align:right">Cantidad</th>
             <th style="width:120px;text-align:right">Peso Total (kg)</th>
-            <th style="width:140px">OBSERVACIONES</th>
             <th style="width:60px;text-align:center">—</th>
           </tr>
         </thead>
@@ -2331,7 +2333,6 @@ function render() {
       '<td>' + item.desc + '</td>' + pwCell +
       '<td class="num"><input class="qty-input" type="text" inputmode="numeric" maxlength="5" value="' + item.qty + '" onchange="setQty(' + i + ',this.value)" oninput="this.value=this.value.replace(/[^0-9]/,\'\')" /></td>' +
       ptCell +
-      '<td>' + notaCell + '</td>' +
       '<td class="ctr"><button class="btnx" onclick="rmItem(' + i + ')">✕</button></td>';
     tbody.appendChild(tr);
   }
